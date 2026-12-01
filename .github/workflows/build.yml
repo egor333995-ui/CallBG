@@ -6,10 +6,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install Theos
+            - name: Install Theos
         run: |
           sudo apt-get update
-          sudo apt-get install -y fakeroot git perl clang llvm lld unzip curl
+          sudo apt-get install -y fakeroot git perl unzip curl xz-utils libtinfo5
           export THEOS=~/theos
           echo "THEOS=$THEOS" >> $GITHUB_ENV
           git clone --recursive https://github.com/theos/theos.git $THEOS
@@ -18,6 +18,10 @@ jobs:
           unzip -q sdks.zip
           mv sdks-master/*.sdk $THEOS/sdks/
           rm -rf sdks.zip sdks-master
+          mkdir -p $THEOS/toolchain/linux/iphone
+          curl -L https://github.com/kabiroberai/swift-toolchain-linux/releases/download/v2.4.0/swift-5.8-ubuntu22.04.tar.xz -o toolchain.tar.xz
+          tar -xf toolchain.tar.xz -C $THEOS/toolchain/linux/iphone --strip-components=1
+          rm -f toolchain.tar.xz
       - name: Build Tweak
         run: make package FINALPACKAGE=1
       - name: Upload DEB
