@@ -1,0 +1,9 @@
+Package: com.custom.callbg
+Name: CustomCallBG
+Version: 1.1.0
+Architecture: iphoneos-arm64
+Description: Custom background image per contact
+Maintainer: User
+Author: User
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000), preferenceloader
