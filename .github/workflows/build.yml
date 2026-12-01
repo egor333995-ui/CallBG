@@ -1,0 +1,17 @@
+name: Build Rootless Tweak
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build with Theos
+        uses: Beerpsi/theos-action@v1
+        with:
+          args: package FINALPACKAGE=1
+      - name: Upload DEB
+        uses: actions/upload-artifact@v4
+        with:
+          name: CustomCallBG-deb
+          path: packages/*.deb
