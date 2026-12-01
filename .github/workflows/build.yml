@@ -4,10 +4,20 @@ on: [push]
 jobs:
   build:
     runs-on: ubuntu-latest
-    container:
-      image: ghcr.io/theos/theos:latest
     steps:
       - uses: actions/checkout@v4
+      - name: Install Theos
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fakeroot git perl clang llvm lld unzip curl
+          export THEOS=~/theos
+          echo "THEOS=$THEOS" >> $GITHUB_ENV
+          git clone --recursive https://github.com $THEOS
+          mkdir -p $THEOS/sdks
+          curl -L https://github.com -o sdks.zip
+          unzip -q sdks.zip
+          mv sdks-master/*.sdk $THEOS/sdks/
+          rm -rf sdks.zip sdks-master
       - name: Build Tweak
         run: make package FINALPACKAGE=1
       - name: Upload DEB
