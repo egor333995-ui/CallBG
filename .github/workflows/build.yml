@@ -6,10 +6,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build with Theos
-        uses: Beerpsi/theos-action@v1
-        with:
-          args: package FINALPACKAGE=1
+      - name: Setup Theos
+        uses: beerpiss/theos-action@v1
+      - name: Build Tweak
+        run: make package FINALPACKAGE=1
       - name: Upload DEB
         uses: actions/upload-artifact@v4
         with:
