@@ -14,8 +14,7 @@ jobs:
           echo "THEOS=$THEOS" >> $GITHUB_ENV
           git clone --recursive https://github.com/theos/theos.git $THEOS
           mkdir -p $THEOS/sdks
-          curl -L 1. https://github.com/theos/sdks/archive/refs/heads/master.zip
- -o sdks.zip
+          curl -L https://github.com/theos/sdks/archive/refs/heads/master.zip -o sdks.zip
           unzip -q sdks.zip
           mv sdks-master/*.sdk $THEOS/sdks/
           rm -rf sdks.zip sdks-master
