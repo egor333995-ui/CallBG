@@ -9,7 +9,8 @@ jobs:
       - name: Install Theos
         run: |
           sudo apt-get update
-          sudo apt-get install -y fakeroot git perl unzip curl xz-utils libtinfo5
+          sudo apt-get install -y fakeroot git perl unzip curl xz-utils libtinfo6
+          sudo ln -s /usr/lib/x86_64-linux-gnu/libtinfo.so.6 /usr/lib/x86_64-linux-gnu/libtinfo.so.5
           export THEOS=~/theos
           echo "THEOS=$THEOS" >> $GITHUB_ENV
           git clone --recursive https://github.com/theos/theos.git $THEOS
